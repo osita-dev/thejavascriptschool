@@ -1,0 +1,73 @@
+<svg width="100%" height="100%" viewBox="0 0 1200 500" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Brand gradient -->
+    <linearGradient id="brand" x1="0" x2="1">
+      <stop offset="0" stop-color="#f7df1e"/>
+      <stop offset="1" stop-color="#ffe066"/>
+    </linearGradient>
+
+    <!-- Glow -->
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="20" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Shine sweep mask -->
+    <mask id="shineMask">
+      <rect width="100%" height="100%" fill="black"/>
+      <rect id="shine" x="-40%" y="0" width="30%" height="100%" fill="white">
+        <animate attributeName="x" from="-40%" to="140%" dur="3s" repeatCount="indefinite"/>
+      </rect>
+    </mask>
+
+    <style>
+      .title {
+        font-family: Inter, Poppins, sans-serif;
+        font-weight: 800;
+        font-size: 90px;
+        fill: white;
+        letter-spacing: -2px;
+      }
+      .ring {
+        fill: none;
+        stroke: url(#brand);
+        stroke-width: 14;
+        stroke-linecap: round;
+        filter: url(#glow);
+      }
+      /* rotating energy ring */
+      .spin {
+        animation: spin 6s linear infinite;
+      }
+      @keyframes spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+    </style>
+  </defs>
+
+  <!-- CENTERED GROUP -->
+  <g transform="translate(350,70)">
+    
+    <!-- INNER JS core -->
+    <circle cx="150" cy="150" r="90" fill="url(#brand)" filter="url(#glow)" />
+
+    <!-- rotating glowing ring -->
+    <g class="spin" style="transform-origin:150px 150px;">
+      <circle cx="150" cy="150" r="130" class="ring" stroke-dasharray="40 30"/>
+    </g>
+
+    <!-- brand text outside -->
+    <g transform="translate(320, 165)">
+      <text class="title">thejavascriptschool</text>
+
+      <!-- shine sweep -->
+      <g mask="url(#shineMask)">
+        <text class="title" fill="none" stroke="url(#brand)" stroke-width="6" filter="url(#glow)">
+          thejavascriptschool
+        </text>
+      </g>
+    </g>
+
+  </g>
+</svg>
