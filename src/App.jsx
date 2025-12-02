@@ -11,7 +11,7 @@ import ProtectedRoute from './utils/protectedRoutes';
 import Dashboard from './pages/dashboard';
 import PublicRoute from './utils/publicRoutes';
 import Unauthorized from './pages/unauthorise';
-import ProtectedAdminRoute from './utils/ProtectedAdminRoute';
+import ProtectedAdminRoute from './utils/protectedAdminRoutes';
 import AdminCategoriesPage from './pages/admin/admincategory';
 import Ping from './components/ping';
 import SingleBlogPost from './pages/singleblog';
